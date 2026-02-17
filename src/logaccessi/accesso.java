@@ -4,18 +4,23 @@
  */
 package logaccessi;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 /**
  *
  * @author zxt02
  */
-public class accesso {
-    String username, ip, timestamp;
-    boolean esito;
+public class Accesso {
+    private String nome, ip;
+    private LocalDateTime timestamp;
+    private boolean esito;
     
-    public accesso(String line){
+    public Accesso(String line){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
         String[] dati = line.split(",");
-        timestamp = dati[0];
-        username = dati[1];
+        timestamp = LocalDateTime.parse(dati[0], formatter);
+        nome = dati[1];
         ip = dati[2];
         esito = checkEsito(dati[3]);
     }
@@ -25,5 +30,17 @@ public class accesso {
             return true;
         }
         return false;
+    }
+    
+    public String getNome(){
+        return nome;
+    }
+    
+    public boolean getEsito(){
+        return esito;
+    }
+    
+    public String getIP(){
+        return ip;
     }
 }

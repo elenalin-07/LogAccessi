@@ -4,6 +4,8 @@
  */
 package logaccessi;
 
+import java.io.IOException;
+
 /**
  *
  * @author zxt02
@@ -13,8 +15,12 @@ public class LogAccessi {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
-        // TODO code application logic here
+    public static void main(String[] args) throws IOException {
+        Gestore g = new Gestore("LogAccessi.csv");
+        
+        g.leggiFile();
+        g.numAccessiFail();
+        g.IPsospetti();
     }
     
 }
